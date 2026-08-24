@@ -6,8 +6,8 @@ historical market data for trading bots, backtests, and AI agents where
 interpolated · disputed · outage`) and every candle is traceable to a
 checksummed primary source.
 
-- 124M+ quality-flagged OHLCV bars: 34 crypto symbols (1m/5m/15m/1h/1d since
-  2015) + 86 US stocks & ETFs (consolidated-tape EOD since 2016, as-traded
+- 380M+ quality-flagged OHLCV bars: 102 crypto symbols (1m/5m/15m/1h/1d since
+  2015) + 106 US stocks & ETFs incl. 20 delisted (consolidated-tape EOD since 2016, as-traded
   and split-adjusted bases)
 - Funding rates, open interest, taker order flow, curated events, market
   context (Fear & Greed, VIX, DXY…)

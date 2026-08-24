@@ -97,10 +97,20 @@ def funding(symbol: str, start: str | None = None, end: str | None = None):
                                               "end": end})["data"])
 
 
-def open_interest(symbol: str, start: str | None = None, end: str | None = None):
-    """Hourly open interest with per-row quality flags."""
-    return _maybe_frame(_get("/api/oi", {"symbol": symbol, "start": start,
-                                         "end": end})["data"], quality_key="q")
+def open_interest(symbol: str, start: str | None = None, end: str | None = None,
+                  tf: str = "1h"):
+    """Open interest with per-row quality flags. tf="1h" (default, full
+    history) or "5m" (archive-native 5-min rows; use ranged pulls)."""
+    return _maybe_frame(_get("/api/oi", {"symbol": symbol, "tf": tf,
+                                         "start": start, "end": end})["data"],
+                        quality_key="q")
+
+
+def long_short(symbol: str, start: str | None = None, end: str | None = None):
+    """Positioning ratios at 5-min cadence: top-trader long/short (accounts +
+    positions), all-accounts long/short, taker buy/sell volume ratio."""
+    return _maybe_frame(_get("/api/long_short", {"symbol": symbol,
+                                                 "start": start, "end": end})["data"])
 
 
 def orderflow(symbol: str, tf: str = "1h", start: str | None = None,
